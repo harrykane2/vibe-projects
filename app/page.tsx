@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StatusControl } from "@/components/StatusControl";
 import { prisma } from "@/lib/prisma";
 import { leadStatusLabel } from "@/lib/lead-status";
 
@@ -55,6 +56,7 @@ export default async function Home() {
                       <span className={`status-badge status-${lead.status.toLowerCase()}`}>
                         {leadStatusLabel(lead.status)}
                       </span>
+                      <StatusControl leadId={lead.id} status={lead.status} />
                     </td>
                     <td>{lead.comment || "—"}</td>
                     <td>

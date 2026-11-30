@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { StatusControl } from "@/components/StatusControl";
 import { prisma } from "@/lib/prisma";
 import { leadStatusLabel } from "@/lib/lead-status";
 
@@ -58,6 +59,12 @@ export default async function LeadPage({ params }: LeadPageProps) {
           <div className="detail-item">
             <dt>Способ связи</dt>
             <dd>{lead.contactMethod}</dd>
+          </div>
+          <div className="detail-item">
+            <dt>Статус заявки</dt>
+            <dd>
+              <StatusControl leadId={lead.id} status={lead.status} />
+            </dd>
           </div>
           <div className="detail-item detail-wide">
             <dt>Короткий комментарий</dt>
