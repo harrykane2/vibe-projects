@@ -83,4 +83,4 @@
 
 ## Демо
 
-Демо: `<ссылка>` — добавьте ссылку на запись экрана после загрузки на Яндекс Диск.
+Демо: https://drive.google.com/file/d/1oxhUrMJJgGVjPnQTZnVXed528-UVaRRO/view?usp=sharing
