@@ -36,6 +36,12 @@ a:hover {
   margin-bottom: 24px;
 }
 
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 h1,
 h2,
 p {
@@ -218,6 +224,12 @@ h1 {
 
 .status-message.error {
   color: #b42318;
+}
+
+.delete-form {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
 }
 
 .visually-hidden {

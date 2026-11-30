@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DeleteLeadButton } from "@/components/DeleteLeadButton";
 import { StatusControl } from "@/components/StatusControl";
 import { prisma } from "@/lib/prisma";
 import { leadStatusLabel } from "@/lib/lead-status";
@@ -37,9 +38,12 @@ export default async function LeadPage({ params }: LeadPageProps) {
             {leadStatusLabel(lead.status)}
           </span>
         </div>
-        <Link className="button secondary" href={`/leads/${lead.id}/edit`}>
-          Редактировать
-        </Link>
+        <div className="page-actions">
+          <Link className="button secondary" href={`/leads/${lead.id}/edit`}>
+            Редактировать
+          </Link>
+          <DeleteLeadButton leadId={lead.id} />
+        </div>
       </header>
 
       <section className="panel">

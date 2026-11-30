@@ -94,3 +94,27 @@ export async function updateLeadStatus(
   revalidatePath(`/leads/${parsedId.data}`);
   return { message: "Статус заявки обновлён." };
 }
+
+export async function deleteLead(
+  _previousState: StatusActionState,
+  formData: FormData,
+): Promise<StatusActionState> {
+  const parsedId = leadIdSchema.safeParse(formData.get("id"));
+  if (!parsedId.success) {
+    return {
+      message: parsedId.error.issues[0]?.message ?? "Не удалось определить заявку.",
+      isError: true,
+    };
+  }
+
+  const result = await prisma.lead.deleteMany({
+    where: { id: parsedId.data },
+  });
+
+  if (result.count === 0) {
+    return { message: "Заявка не найдена или уже удалена.", isError: true };
+  }
+
+  revalidatePath("/");
+  redirect("/");
+}
