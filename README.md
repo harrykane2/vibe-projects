@@ -83,4 +83,4 @@
 
 ## Демо
 
-Демо: https://drive.google.com/file/d/1oxhUrMJJgGVjPnQTZnVXed528-UVaRRO/view?usp=sharing
+Демо: https://drive.google.com/file/d/1nrPJ7ZH7W0qu_Tq34xtCOKzdCz75Blvv/view?usp=sharing
